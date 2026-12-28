@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0a101d">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#f1ede5">
     <meta name="description" content="只改变进气干球温度，观察帆布干燥速率曲线的变化。交互展示 Uc、Xc、Xeq 与模拟干燥过程；仅 80.3°C 为实测基线，其余温度为教学模型预测。">
     <title>温度如何改变干燥速率曲线？｜洞道干燥可视化</title>
     <style>
@@ -15,27 +15,27 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-    color-scheme: dark;
-    --bg: #0a101d;
-    --surface: #101a2c;
-    --surface-2: #152238;
-    --surface-3: #1a2a45;
-    --line: rgba(164, 185, 222, 0.14);
-    --line-strong: rgba(164, 185, 222, 0.24);
-    --ink: #f8f4eb;
-    --ink-2: #c8d3e6;
-    --muted: #8d9cb6;
-    --faint: #63738f;
-    --teal: #4dd9c5;
-    --teal-soft: rgba(77, 217, 197, 0.12);
-    --gold: #ffc56b;
-    --orange: #ff8a55;
-    --coral: #ff5d62;
-    --violet: #bfaaff;
-    --blue: #7fb2ff;
-    --green: #65e0ad;
-    --active: #ff8a55;
-    --shadow: 0 30px 75px -38px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+    color-scheme: light;
+    --bg: #f1ede5;
+    --surface: #fbf8f1;
+    --surface-2: #f6f1e8;
+    --surface-3: #ebe4d7;
+    --line: rgba(45, 48, 52, 0.11);
+    --line-strong: rgba(45, 48, 52, 0.20);
+    --ink: #23272b;
+    --ink-2: #50565e;
+    --muted: #7d8389;
+    --faint: #9ba0a5;
+    --teal: #2f6b69;
+    --teal-soft: rgba(47, 107, 105, 0.10);
+    --gold: #9c4c35;
+    --orange: #9c4c35;
+    --coral: #9c4c35;
+    --violet: #9c4c35;
+    --blue: #2f6b69;
+    --green: #2f6b69;
+    --active: #9c4c35;
+    --shadow: 0 26px 60px -44px rgba(55, 42, 32, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.80);
 }
 
 html { scroll-behavior: smooth; }
@@ -46,9 +46,9 @@ body {
     font-family: "Segoe UI Variable", "Inter", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
     color: var(--ink);
     background:
-        radial-gradient(900px 620px at 92% -8%, rgba(255, 115, 86, 0.15), transparent 62%),
-        radial-gradient(900px 680px at -8% 108%, rgba(56, 170, 184, 0.12), transparent 60%),
-        linear-gradient(155deg, #0a101d 0%, #0c1424 52%, #0a111e 100%);
+        radial-gradient(820px 560px at 92% -10%, rgba(156, 76, 53, 0.055), transparent 62%),
+        radial-gradient(760px 620px at -8% 108%, rgba(47, 107, 105, 0.045), transparent 60%),
+        var(--bg);
     background-attachment: fixed;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -60,16 +60,16 @@ body::before {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-image: radial-gradient(rgba(170, 194, 235, 0.10) 0.75px, transparent 0.75px);
+    background-image: radial-gradient(rgba(70, 62, 52, 0.085) 0.75px, transparent 0.75px);
     background-size: 20px 20px;
-    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 66%);
-    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), transparent 66%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(40, 35, 30, 0.55), transparent 58%);
+    mask-image: linear-gradient(to bottom, rgba(40, 35, 30, 0.55), transparent 58%);
 }
 
 button, input { font: inherit; }
 button { touch-action: manipulation; }
-button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid rgba(255, 197, 107, 0.5); outline-offset: 2px; }
-::selection { background: rgba(255, 138, 85, 0.28); }
+button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid rgba(156, 76, 53, 0.38); outline-offset: 2px; }
+::selection { background: rgba(156, 76, 53, 0.16); }
 
 .page {
     position: relative;
@@ -104,7 +104,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visibl
     height: 7px;
     border-radius: 50%;
     background: var(--orange);
-    box-shadow: 0 0 0 4px rgba(255, 138, 85, 0.16), 0 0 18px rgba(255, 138, 85, 0.8);
+    box-shadow: 0 0 0 4px rgba(156, 76, 53, 0.12);
 }
 h1 {
     margin: 0;
@@ -115,10 +115,8 @@ h1 {
     letter-spacing: -0.03em;
 }
 h1 .grad {
-    background: linear-gradient(105deg, var(--gold) 0%, var(--orange) 48%, var(--coral) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    background: none;
+    color: var(--gold);
 }
 .lede {
     margin: 6px 0 0;
@@ -136,9 +134,9 @@ h1 .grad {
     max-width: 336px;
     margin-top: 4px;
     padding: 11px 14px;
-    border: 1px solid rgba(255, 197, 107, 0.25);
+    border: 1px solid var(--line);
     border-radius: 18px;
-    background: linear-gradient(145deg, rgba(255, 197, 107, 0.12), rgba(255, 197, 107, 0.035));
+    background: rgba(251, 248, 241, 0.70);
     -webkit-backdrop-filter: blur(12px);
     backdrop-filter: blur(12px);
 }
@@ -149,12 +147,12 @@ h1 .grad {
     display: grid;
     place-items: center;
     border-radius: 10px;
-    background: rgba(255, 197, 107, 0.14);
+    background: var(--teal-soft);
     color: var(--gold);
 }
 .scope-icon svg { width: 17px; height: 17px; }
 .scope-card strong { display: block; margin-bottom: 3px; color: var(--gold); font-size: 12.5px; letter-spacing: 0.03em; }
-.scope-card p { margin: 0; color: #decdaa; font-size: 11.5px; line-height: 1.65; }
+.scope-card p { margin: 0; color: var(--ink-2); font-size: 11.5px; line-height: 1.65; }
 
 /* ---------- 主工作区 ---------- */
 .workspace {
@@ -168,7 +166,7 @@ h1 .grad {
     position: relative;
     border: 1px solid var(--line);
     border-radius: 28px;
-    background: linear-gradient(160deg, rgba(21, 34, 56, 0.97) 0%, rgba(13, 23, 40, 0.98) 100%);
+    background: var(--surface);
     box-shadow: var(--shadow);
 }
 
@@ -187,7 +185,7 @@ h1 .grad {
     width: 330px;
     height: 330px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 138, 85, 0.11), transparent 68%);
+    background: none;
     pointer-events: none;
 }
 .card-head {
@@ -218,8 +216,8 @@ h1 .grad {
     place-items: center;
     flex: none;
     border-radius: 11px;
-    border: 1px solid rgba(255, 138, 85, 0.27);
-    background: rgba(255, 138, 85, 0.12);
+    border: 1px solid var(--line);
+    background: var(--accent-soft, rgba(156, 76, 53, 0.09));
     color: var(--active);
 }
 .chart-icon svg { width: 19px; height: 19px; }
@@ -237,7 +235,7 @@ h1 .grad {
 .legend-item { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .legend-line { width: 22px; height: 0; border-top: 3px solid var(--active); border-radius: 99px; }
 .legend-dash { width: 22px; height: 0; border-top: 2px dashed var(--teal); }
-.legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px rgba(77, 217, 197, 0.14); }
+.legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
 
 .chart-wrap {
     position: relative;
@@ -255,19 +253,19 @@ h1 .grad {
     cursor: crosshair;
 }
 #chart text { font-family: inherit; }
-#chart .tick-label { fill: #8090ab; font-size: 11.5px; font-variant-numeric: tabular-nums; }
-#chart .axis-title { fill: #b3c0d7; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; }
-#chart .grid-line { stroke: rgba(157, 181, 222, 0.105); stroke-width: 1; }
-#chart .axis-line { stroke: rgba(157, 181, 222, 0.34); stroke-width: 1.15; }
+#chart .tick-label { fill: #7d8389; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+#chart .axis-title { fill: #4d5359; font-size: 12.5px; font-weight: 600; letter-spacing: 0.02em; }
+#chart .grid-line { stroke: rgba(55, 58, 62, 0.09); stroke-width: 1; }
+#chart .axis-line { stroke: rgba(55, 58, 62, 0.28); stroke-width: 1.15; }
 #chart .annotation {
     paint-order: stroke;
-    stroke: #0e1728;
+    stroke: #fbf8f1;
     stroke-width: 4.5px;
     stroke-linejoin: round;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
 }
-#chart .direction-note { fill: #8d9cb6; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; }
+#chart .direction-note { fill: #7d8389; font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; }
 #chart .measured-point { transition: r 0.15s ease; }
 
 .chart-tooltip {
@@ -275,10 +273,10 @@ h1 .grad {
     z-index: 5;
     min-width: 152px;
     padding: 9px 11px;
-    border: 1px solid rgba(170, 190, 225, 0.22);
+    border: 1px solid var(--line-strong);
     border-radius: 12px;
-    background: rgba(10, 17, 30, 0.94);
-    box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.8);
+    background: rgba(251, 248, 241, 0.97);
+    box-shadow: 0 18px 36px -22px rgba(55, 42, 32, 0.35);
     -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     color: var(--ink-2);
@@ -309,7 +307,7 @@ h1 .grad {
     width: 300px;
     height: 300px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 117, 88, 0.18), transparent 68%);
+    background: none;
     pointer-events: none;
 }
 .control-card > * { position: relative; z-index: 1; }
@@ -324,7 +322,7 @@ h1 .grad {
     font-weight: 700;
     letter-spacing: -0.035em;
     font-variant-numeric: tabular-nums;
-    text-shadow: 0 0 32px rgba(255, 138, 85, 0.28);
+    text-shadow: none;
 }
 .temp-unit { color: var(--ink-2); font-family: "Bahnschrift", "Segoe UI Variable", sans-serif; font-size: 20px; font-weight: 600; }
 .condition-pill {
@@ -333,8 +331,8 @@ h1 .grad {
     padding: 6px 10px;
     border: 1px solid var(--line);
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.035);
-    color: var(--yellow, #ecd19a);
+    background: var(--surface-2);
+    color: var(--ink-2);
     font-size: 10.5px;
     font-weight: 600;
     line-height: 1.35;
@@ -356,8 +354,8 @@ h1 .grad {
     width: 100%;
     height: 9px;
     border-radius: 999px;
-    background: linear-gradient(90deg, #f1ca77 0%, #ffb75d 26%, #ff8a55 52%, #ff6c5a 76%, #ff4f63 100%);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35), 0 0 22px rgba(255, 138, 85, 0.10);
+    background: linear-gradient(90deg, #e6dfd3 0%, #d7c0b1 100%);
+    box-shadow: inset 0 1px 2px rgba(70, 55, 40, 0.12);
 }
 .temp-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
@@ -367,13 +365,13 @@ h1 .grad {
     margin-top: -7.5px;
     border: 4px solid var(--active);
     border-radius: 50%;
-    background: #fff8ed;
-    box-shadow: 0 0 0 5px rgba(255, 138, 85, 0.14), 0 8px 18px rgba(0, 0, 0, 0.46);
+    background: var(--surface);
+    box-shadow: 0 0 0 4px rgba(156, 76, 53, 0.11), 0 4px 10px rgba(70, 50, 35, 0.18);
     transition: box-shadow 0.16s ease, transform 0.16s ease;
 }
-.temp-slider:hover::-webkit-slider-thumb { box-shadow: 0 0 0 7px rgba(255, 138, 85, 0.18), 0 8px 18px rgba(0, 0, 0, 0.46); }
-.temp-slider::-moz-range-track { height: 9px; border-radius: 999px; background: linear-gradient(90deg, #f1ca77, #ffb75d 26%, #ff8a55 52%, #ff6c5a 76%, #ff4f63); }
-.temp-slider::-moz-range-thumb { width: 16px; height: 16px; border: 4px solid var(--active); border-radius: 50%; background: #fff8ed; }
+.temp-slider:hover::-webkit-slider-thumb { box-shadow: 0 0 0 6px rgba(156, 76, 53, 0.14), 0 4px 10px rgba(70, 50, 35, 0.18); }
+.temp-slider::-moz-range-track { height: 9px; border-radius: 999px; background: linear-gradient(90deg, #e6dfd3, #d7c0b1); }
+.temp-slider::-moz-range-thumb { width: 16px; height: 16px; border: 4px solid var(--active); border-radius: 50%; background: var(--surface); }
 .slider-scale { display: flex; justify-content: space-between; padding: 0 2px; margin-top: -1px; color: var(--faint); font-size: 10.5px; font-variant-numeric: tabular-nums; }
 
 .preset-row { display: flex; gap: 6px; flex-wrap: nowrap; }
@@ -383,7 +381,7 @@ h1 .grad {
     padding: 5px 3px;
     border: 1px solid var(--line);
     border-radius: 10px;
-    background: rgba(255, 255, 255, 0.028);
+    background: var(--surface-2);
     color: var(--ink-2);
     font-size: 11.5px;
     font-weight: 600;
@@ -391,8 +389,8 @@ h1 .grad {
     cursor: pointer;
     transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
-.preset:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.06); transform: translateY(-1px); }
-.preset.active { border-color: rgba(255, 138, 85, 0.55); background: rgba(255, 138, 85, 0.15); color: #ffd3b4; }
+.preset:hover { border-color: var(--line-strong); background: var(--surface); transform: translateY(-1px); }
+.preset.active { border-color: rgba(156, 76, 53, 0.45); background: rgba(156, 76, 53, 0.09); color: var(--gold); }
 .preset.baseline::before { content: ""; display: inline-block; width: 5px; height: 5px; margin-right: 3px; border-radius: 50%; background: var(--teal); vertical-align: 1px; }
 
 .metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -401,7 +399,7 @@ h1 .grad {
     padding: 8px 11px 8px;
     border: 1px solid var(--line);
     border-radius: 14px;
-    background: rgba(255, 255, 255, 0.027);
+    background: var(--surface-2);
 }
 .metric-label { display: flex; align-items: baseline; gap: 5px; color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
 .metric-label b { font-family: "Bahnschrift", "Segoe UI Variable", sans-serif; font-size: 12px; font-weight: 700; color: var(--gold); letter-spacing: 0.01em; }
@@ -420,11 +418,11 @@ h1 .grad {
 .metric-value small { opacity: 0.6; color: var(--muted); font-family: "Segoe UI Variable", "Microsoft YaHei UI", sans-serif; font-size: 9.5px; font-weight: 500; letter-spacing: 0; }
 .metric-delta { margin-top: 4px; min-height: 15px; color: var(--muted); font-size: 10.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; }
 .delta-hot { color: var(--gold); }
-.delta-cool { color: var(--blue); }
-.delta-violet { color: var(--violet); }
+.delta-cool { color: var(--teal); }
+.delta-violet { color: var(--gold); }
 .delta-teal { color: var(--teal); }
-.delta-green { color: var(--green); }
-.delta-warn { color: #ffb59b; }
+.delta-green { color: var(--teal); }
+.delta-warn { color: var(--gold); }
 
 .action-row { display: flex; gap: 8px; }
 .btn {
@@ -447,35 +445,35 @@ h1 .grad {
 .btn:active { transform: translateY(0); }
 .btn-primary {
     flex: 1;
-    background: linear-gradient(135deg, #ffd27d, #ff8c5d);
-    color: #27150d;
-    box-shadow: 0 13px 26px -15px rgba(255, 124, 84, 0.85);
+    background: #2b3035;
+    color: #fbf8f1;
+    box-shadow: 0 12px 22px -16px rgba(40, 38, 35, 0.55);
 }
-.btn-primary:hover { filter: brightness(1.045); }
-.btn-ghost { flex: none; border-color: var(--line); background: rgba(255, 255, 255, 0.035); color: var(--ink-2); }
-.btn-ghost:hover { border-color: var(--line-strong); background: rgba(255, 255, 255, 0.06); }
+.btn-primary:hover { filter: brightness(1.10); }
+.btn-ghost { flex: none; border-color: var(--line); background: var(--surface-2); color: var(--ink-2); }
+.btn-ghost:hover { border-color: var(--line-strong); background: var(--surface); }
 
 .progress-block {
     padding: 9px 12px 8px;
     border: 1px solid var(--line);
     border-radius: 15px;
-    background: rgba(255, 255, 255, 0.025);
+    background: var(--surface-2);
 }
 .progress-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; color: var(--muted); font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em; }
 #timeValue { color: var(--ink-2); font-family: "Bahnschrift", "Segoe UI Variable", sans-serif; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.progress-track { height: 7px; margin: 8px 0 7px; border-radius: 999px; background: rgba(163, 183, 222, 0.13); overflow: hidden; }
-#progressBar { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--teal), var(--gold) 58%, var(--orange)); }
+.progress-track { height: 7px; margin: 8px 0 7px; border-radius: 999px; background: rgba(70, 60, 50, 0.10); overflow: hidden; }
+#progressBar { width: 0; height: 100%; border-radius: inherit; background: var(--gold); }
 .phase-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 17px; }
 #phaseText { color: var(--teal); font-size: 11px; font-weight: 600; line-height: 1.45; }
 #moistureValue { flex: none; color: var(--ink-2); font-family: "Bahnschrift", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif; font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .insight {
-    margin-top: auto;
+    margin-top: 0;
     padding: 9px 12px;
-    border: 1px solid rgba(255, 197, 107, 0.19);
+    border: 1px solid var(--line);
     border-radius: 14px;
-    background: linear-gradient(145deg, rgba(255, 197, 107, 0.075), rgba(255, 138, 85, 0.025));
-    color: #c8d0dd;
+    background: var(--surface-2);
+    color: var(--ink-2);
     font-size: 11.3px;
     line-height: 1.62;
 }
@@ -486,29 +484,29 @@ h1 .grad {
 .model-details { max-width: 900px; color: var(--muted); font-size: 11.5px; line-height: 1.75; }
 .model-details summary { padding: 4px 0; color: var(--ink-2); font-weight: 600; cursor: pointer; list-style-position: inside; }
 .model-details summary::marker { color: var(--gold); }
-.model-details .details-body { margin-top: 6px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 15px; background: rgba(13, 23, 40, 0.65); }
+.model-details .details-body { margin-top: 6px; padding: 12px 15px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface-2); }
 .model-details ol { margin: 0; padding-left: 18px; }
 .model-details li { margin: 3px 0; }
-.model-details code { padding: 1px 5px; border-radius: 5px; background: rgba(255, 255, 255, 0.06); color: #dbe4f4; font-family: "Cascadia Code", Consolas, monospace; font-size: 10.5px; }
+.model-details code { padding: 1px 5px; border-radius: 5px; background: rgba(45, 48, 52, 0.06); color: #3d444b; font-family: "Cascadia Code", Consolas, monospace; font-size: 10.5px; }
 .download-link {
     flex: none;
     display: inline-flex;
     align-items: center;
     gap: 8px;
     padding: 10px 15px;
-    border: 1px solid rgba(77, 217, 197, 0.26);
+    border: 1px solid rgba(47, 107, 105, 0.24);
     border-radius: 13px;
-    background: rgba(77, 217, 197, 0.075);
+    background: var(--teal-soft);
     color: var(--teal);
     font-size: 12px;
     font-weight: 700;
     text-decoration: none;
     transition: background 0.18s ease, transform 0.18s ease;
 }
-.download-link:hover { background: rgba(77, 217, 197, 0.13); transform: translateY(-1px); }
+.download-link:hover { background: rgba(47, 107, 105, 0.16); transform: translateY(-1px); }
 .download-link svg { width: 16px; height: 16px; }
 
-noscript { display: block; padding: 18px; border-radius: 16px; background: #2a1d1d; color: #ffd2c6; }
+noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4de; color: #7a2e20; }
 
 /* ---------- 响应式 ---------- */
 @media (max-width: 1080px) {
@@ -835,21 +833,16 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #2a1d
     // ============================================================
     // 3. 颜色与 SVG 绘图
     // ============================================================
-    const COLOR_STOPS = [
-        [241, 202, 119],  // 60 C
-        [255, 183, 93],   // 70 C
-        [255, 138, 85],   // 80 C
-        [255, 108, 90],   // 90 C
-        [255, 79, 99]     // 100 C
-    ];
+    // 低饱和配色：砖红只表示“当前温度预测”，灰青只表示实测基线与水分状态。
+    const ACCENT_RGB = [156, 76, 53];
+    const ACCENT_HEX = '#9c4c35';
+    const ACCENT_CSS = 'rgb(156, 76, 53)';
+    const BASELINE = '#2f6b69';
+    const BASELINE_DIM = '#889397';
+    const SURFACE = '#fbf8f1';
 
-    function colorForT(t) {
-        const k = (Math.min(T_MAX, Math.max(T_MIN, t)) - T_MIN) / (T_MAX - T_MIN) * (COLOR_STOPS.length - 1);
-        const i = Math.min(COLOR_STOPS.length - 2, Math.floor(k));
-        const f = k - i;
-        const rgb = COLOR_STOPS[i].map((v, j) => Math.round(v + (COLOR_STOPS[i + 1][j] - v) * f));
-        const hex = '#' + rgb.map((v) => v.toString(16).padStart(2, '0')).join('');
-        return { rgb, css: `rgb(${rgb.join(',')})`, hex };
+    function colorForT() {
+        return { rgb: ACCENT_RGB, css: ACCENT_CSS, hex: ACCENT_HEX };
     }
 
     const W = 820;
@@ -901,8 +894,8 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #2a1d
             <desc id="chartDesc">干燥速率 U 对干基含水量 X 的曲线。可在右侧拖动温度滑块或点击播放观察过程。</desc>
             <defs>
                 <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop id="areaStop1" offset="0%" stop-opacity="0.25"/>
-                    <stop id="areaStop2" offset="100%" stop-opacity="0.015"/>
+                    <stop id="areaStop1" offset="0%" stop-opacity="0.18"/>
+                    <stop id="areaStop2" offset="100%" stop-opacity="0.012"/>
                 </linearGradient>
             </defs>
             <g aria-hidden="true">${grid}${axis}${labels}</g>
@@ -917,9 +910,9 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #2a1d
         const base = curveData(REF_STATE);
         const points = EXPERIMENT.map((p) => {
             const isInitial = p.phase === 'initial';
-            return `<circle class="measured-point" cx="${X(p.x).toFixed(2)}" cy="${Y(p.u).toFixed(2)}" r="${isInitial ? 3.0 : 3.5}" fill="${isInitial ? '#7e8faa' : '#4dd9c5'}" stroke="#0d1728" stroke-width="1.5" opacity="${isInitial ? 0.82 : 0.95}"/>`;
+            return `<circle class="measured-point" cx="${X(p.x).toFixed(2)}" cy="${Y(p.u).toFixed(2)}" r="${isInitial ? 3.0 : 3.5}" fill="${isInitial ? BASELINE_DIM : BASELINE}" stroke="${SURFACE}" stroke-width="1.5" opacity="${isInitial ? 0.82 : 0.95}"/>`;
         }).join('');
-        $('refLayer').innerHTML = `<path id="refPath" d="${base.line}" fill="none" stroke="#4dd9c5" stroke-width="2.1" stroke-dasharray="5.5 6" stroke-linecap="round" opacity="0.86"/>${points}`;
+        $('refLayer').innerHTML = `<path id="refPath" d="${base.line}" fill="none" stroke="${BASELINE}" stroke-width="2.1" stroke-dasharray="5.5 6" stroke-linecap="round" opacity="0.86"/>${points}`;
     }
 
     buildChart();
@@ -949,10 +942,10 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #2a1d
             <line x1="${xcPx.toFixed(2)}" y1="${(yUc + 6).toFixed(2)}" x2="${xcPx.toFixed(2)}" y2="${yZero}" stroke="${color.hex}" stroke-width="1.3" stroke-dasharray="3 5" opacity="0.52"/>
             <line x1="${M.left}" y1="${yUc.toFixed(2)}" x2="${(xcPx - 7).toFixed(2)}" y2="${yUc.toFixed(2)}" stroke="${color.hex}" stroke-width="1" stroke-dasharray="2 5" opacity="0.34"/>
             <circle cx="${xcPx.toFixed(2)}" cy="${yUc.toFixed(2)}" r="13" fill="${color.css}" opacity="0.13"/>
-            <circle cx="${xcPx.toFixed(2)}" cy="${yUc.toFixed(2)}" r="5.2" fill="${color.css}" stroke="#0d1728" stroke-width="2"/>
+            <circle cx="${xcPx.toFixed(2)}" cy="${yUc.toFixed(2)}" r="5.2" fill="${color.css}" stroke="${SURFACE}" stroke-width="2"/>
             <text class="annotation" x="${xcPx.toFixed(2)}" y="${(yUc - 18).toFixed(2)}" text-anchor="middle" fill="${color.css}" font-size="12.5">Xc = ${s.Xc.toFixed(3)}</text>
             <text class="annotation" x="${X(X0).toFixed(2)}" y="${(yUc - 14).toFixed(2)}" text-anchor="end" fill="${color.css}" font-size="12.5">Uc = ${s.Uc_e4.toFixed(2)}</text>
-            <circle cx="${xeqPx.toFixed(2)}" cy="${yZero}" r="4.2" fill="${color.css}" stroke="#0d1728" stroke-width="1.8"/>
+            <circle cx="${xeqPx.toFixed(2)}" cy="${yZero}" r="4.2" fill="${color.css}" stroke="${SURFACE}" stroke-width="1.8"/>
             <text class="annotation" x="${xeqPx.toFixed(2)}" y="${yZero + 36}" text-anchor="middle" fill="${color.css}" font-size="12">Xeq = ${s.Xeq.toFixed(3)}</text>`;
 
         // 当前温度与基线几乎重合时，只让青色虚线退到背后；实测点保持清晰可见
@@ -1011,7 +1004,7 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #2a1d
         markerLayer.innerHTML = `
             <circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="15" fill="${color.hex}" opacity="0.13"/>
             <circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="8" fill="${color.hex}" opacity="0.25"/>
-            <circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="4.5" fill="#fff8ed" stroke="${color.css}" stroke-width="2.2"/>`;
+            <circle cx="${px.toFixed(2)}" cy="${py.toFixed(2)}" r="4.5" fill="${SURFACE}" stroke="${color.css}" stroke-width="2.2"/>`;
 
         const pct = Math.round(progress * 100);
         progressBar.style.width = `${progress * 100}%`;
@@ -1164,8 +1157,8 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #2a1d
         const cy = Y(u);
         const phase = xVal >= s.Xc ? '恒速段' : (xVal > s.Xeq ? '降速段' : '平衡区');
         hoverLayer.innerHTML = `
-            <line x1="${cx.toFixed(2)}" y1="${M.top}" x2="${cx.toFixed(2)}" y2="${Y(0)}" stroke="#f8f4eb" stroke-width="1" stroke-dasharray="3 5" opacity="0.34"/>
-            <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="4.5" fill="#f8f4eb" stroke="#0b1120" stroke-width="2"/>`;
+            <line x1="${cx.toFixed(2)}" y1="${M.top}" x2="${cx.toFixed(2)}" y2="${Y(0)}" stroke="#23272b" stroke-width="1" stroke-dasharray="3 5" opacity="0.30"/>
+            <circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="4.5" fill="#23272b" stroke="${SURFACE}" stroke-width="2"/>`;
         chartTooltip.innerHTML = `<strong>${s.T.toFixed(1)}°C · ${phase}</strong>X = <b>${xVal.toFixed(3)}</b> kg/kg<br>U = <b>${u.toFixed(2)}</b> ×10⁻⁴ kg/(m²·s)`;
         chartTooltip.classList.add('show');
         const wrapRect = chartWrap.getBoundingClientRect();
