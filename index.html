@@ -239,6 +239,7 @@ h1 .grad {
 .legend-line { width: 22px; height: 0; border-top: 3px solid var(--active); border-radius: 99px; }
 .legend-dash { width: 22px; height: 0; border-top: 2px dashed var(--teal); }
 .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 3px var(--teal-soft); }
+.legend-diamond { width: 8px; height: 8px; display: inline-block; border-radius: 1px; background: var(--ink); transform: rotate(45deg); }
 
 .chart-wrap {
     position: relative;
@@ -485,6 +486,71 @@ h1 .grad {
 }
 .insight strong { color: var(--gold); font-weight: 700; }
 
+/* ---------- 查点校核 ---------- */
+.check-panel {
+    margin-top: 0;
+    padding: 19px 22px 15px;
+    background: var(--surface);
+}
+.check-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px 20px; flex-wrap: wrap; margin-bottom: 13px; }
+.check-head h2 { margin: 0; color: var(--ink); font-size: 20px; font-weight: 800; letter-spacing: -0.01em; }
+.check-head p { margin: 4px 0 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.check-demo { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; white-space: nowrap; }
+.check-demo-btn { height: auto; padding: 6px 11px; border-radius: 10px; font-size: 11px; }
+.check-layout { display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.92fr); gap: 14px; align-items: stretch; }
+.check-form { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 9px; min-width: 0; }
+.check-field { display: flex; flex-direction: column; gap: 5px; flex: 1 1 155px; min-width: 0; }
+.check-field-temp { flex: 0 0 112px; }
+.check-field > span { color: var(--ink-2); font-size: 10.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+.check-field em { color: var(--muted); font-size: 9.5px; font-style: normal; font-weight: 500; }
+.check-field input {
+    width: 100%;
+    height: 38px;
+    padding: 0 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 11px;
+    background: var(--surface-2);
+    color: var(--ink);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.check-field input::placeholder { color: var(--faint); font-weight: 500; }
+.check-field input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(156, 76, 53, 0.10); }
+.check-field input.invalid { border-color: #a94b36; box-shadow: 0 0 0 3px rgba(169, 75, 54, 0.10); }
+.check-actions { display: flex; gap: 7px; flex: 0 0 auto; }
+.check-actions .btn { height: 38px; padding: 0 15px; border-radius: 11px; font-size: 12px; }
+.check-result {
+    min-width: 0;
+    min-height: 82px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-2);
+}
+.check-result-empty { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+.check-empty-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 11px; background: var(--teal-soft); color: var(--teal); }
+.check-empty-icon svg { width: 19px; height: 19px; }
+.check-result-empty strong { display: block; margin-bottom: 1px; color: var(--ink-2); font-size: 11.5px; }
+.check-result-empty p { margin: 0; }
+.check-result-grid { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.check-kpi { min-width: 0; padding: 0 9px; border-left: 1px solid var(--line); }
+.check-kpi:first-child { padding-left: 1px; border-left: 0; }
+.check-kpi small { display: block; margin-bottom: 4px; color: var(--muted); font-size: 9.5px; font-weight: 600; line-height: 1.35; white-space: nowrap; }
+.check-kpi strong { display: block; color: var(--ink); font-family: "Bahnschrift", "Segoe UI Variable", "Microsoft YaHei UI", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.check-kpi strong.up { color: var(--gold); }
+.check-kpi strong.down { color: var(--teal); }
+.check-kpi span { display: block; margin-top: 3px; color: var(--faint); font-size: 9px; line-height: 1.3; white-space: nowrap; }
+.check-message { display: flex; align-items: flex-start; gap: 9px; color: var(--ink-2); font-size: 11.5px; line-height: 1.65; }
+.check-message.warn { color: #843e2c; }
+.check-message strong { color: var(--ink); }
+.check-hint { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); color: var(--muted); font-size: 10.5px; line-height: 1.55; }
+
 /* ---------- 当前温度的 LaTeX 公式 ---------- */
 .formula-panel {
     margin-top: 18px;
@@ -556,6 +622,7 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4
     #chart { min-height: 0; }
     .formula-panel { margin-top: 16px; }
     .state-chips { justify-content: flex-start; }
+    .check-layout { grid-template-columns: 1fr; gap: 11px; }
 }
 
 @media (max-width: 760px) {
@@ -589,6 +656,23 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4
     .formula-psychro { padding: 8px 10px; gap: 4px; }
     .formula-psychro-math { flex-basis: 100%; font-size: 12px; }
     .formula-psychro-math .katex { font-size: 0.94em; }
+    .check-panel { padding: 16px 14px 14px; border-radius: 23px; }
+    .check-head { gap: 8px; margin-bottom: 11px; }
+    .check-head h2 { font-size: 18px; }
+    .check-head p { font-size: 11.5px; }
+    .check-demo { width: 100%; justify-content: space-between; }
+    .check-form { gap: 9px; }
+    .check-field, .check-field-temp { flex: 1 1 100%; }
+    .check-field > span { white-space: normal; }
+    .check-field input { height: 40px; font-size: 14px; }
+    .check-actions { width: 100%; }
+    .check-actions .btn { flex: 1; height: 40px; }
+    .check-result { min-height: 0; padding: 11px 12px; }
+    .check-result-grid { grid-template-columns: 1fr 1fr; gap: 11px 8px; }
+    .check-kpi, .check-kpi:first-child { padding: 0 4px; border-left: 0; }
+    .check-kpi strong { font-size: 19px; }
+    .check-kpi small { white-space: normal; }
+    .check-hint { font-size: 10px; }
 }
 
 @media (max-width: 520px) {
@@ -671,6 +755,7 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4
                     <span class="legend-item"><span class="legend-line" aria-hidden="true"></span>当前温度预测</span>
                     <span class="legend-item"><span class="legend-dash" aria-hidden="true"></span>80.3°C 基线</span>
                     <span class="legend-item"><span class="legend-dot" aria-hidden="true"></span>实测点</span>
+                    <span class="legend-item"><span class="legend-diamond" aria-hidden="true"></span>查点</span>
                 </div>
             </div>
             <div class="chart-wrap" id="chartWrap">
@@ -741,6 +826,47 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4
             <div class="insight" id="insight"><strong>80.3°C：唯一实测基线。</strong>曲线以实验 Uc、Xc、Xeq 锚定；拖动滑块，观察升温或降温时曲线如何移动。</div>
         </aside>
     </main>
+
+    <section class="check-panel card" aria-labelledby="checkHeading">
+        <div class="check-head">
+            <div>
+                <div class="formula-eyebrow">POINT CHECK · 查点校核</div>
+                <h2 id="checkHeading">输入一个状态点，和理论曲线对一对</h2>
+                <p>输入温度 T 与坐标 (X, U)，图中会标出该点，并计算它相对当前温度理论曲线的偏差。</p>
+            </div>
+            <div class="check-demo">
+                <span>不确定怎么填？</span>
+                <button class="btn btn-ghost check-demo-btn" id="demoPointBtn" type="button">填入示例点</button>
+            </div>
+        </div>
+        <div class="check-layout">
+            <form class="check-form" id="pointForm" novalidate>
+                <label class="check-field check-field-temp">
+                    <span>温度 T <em>/ °C</em></span>
+                    <input id="queryTemp" type="number" inputmode="decimal" min="60" max="100" step="0.1" value="80.3" aria-label="查点温度，摄氏度">
+                </label>
+                <label class="check-field">
+                    <span>干基含水量 X <em>/ (kg 水·kg⁻¹ 干料)</em></span>
+                    <input id="queryX" type="number" inputmode="decimal" min="0" max="1.3" step="0.001" placeholder="例如 0.600" aria-label="查点的干基含水量 X">
+                </label>
+                <label class="check-field">
+                    <span>干燥速率 U <em>/ (×10⁻⁴ kg·m⁻²·s⁻¹)</em></span>
+                    <input id="queryU" type="number" inputmode="decimal" min="0" max="6.2" step="0.01" placeholder="例如 3.20" aria-label="查点的干燥速率 U，单位乘以十的负四次方">
+                </label>
+                <div class="check-actions">
+                    <button class="btn btn-primary" type="submit">查点</button>
+                    <button class="btn btn-ghost" id="clearPointBtn" type="button">清除</button>
+                </div>
+            </form>
+            <div class="check-result" id="checkResult" aria-live="polite">
+                <div class="check-result-empty">
+                    <span class="check-empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/><path d="M11 8v6M8 11h6"/></svg></span>
+                    <div><strong>等待输入查点</strong><p>填写 T、X、U 后自动计算；也可以点“填入示例点”查看效果。</p></div>
+                </div>
+            </div>
+        </div>
+        <div class="check-hint" id="checkHint">偏差定义：ΔU = U输入 − U理论(X,T)，δ = ΔU / U理论 × 100%。理论曲线仅覆盖 Xeq(T) ≤ X ≤ X₀。</div>
+    </section>
 
     <section class="formula-panel card" aria-labelledby="formulaHeading">
         <div class="formula-head">
@@ -963,6 +1089,14 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4
     const formulaXc = $('formulaXc');
     const formulaXeq = $('formulaXeq');
     const formulaTime = $('formulaTime');
+    const pointForm = $('pointForm');
+    const queryTemp = $('queryTemp');
+    const queryX = $('queryX');
+    const queryU = $('queryU');
+    const clearPointBtn = $('clearPointBtn');
+    const demoPointBtn = $('demoPointBtn');
+    const checkResult = $('checkResult');
+    const checkHint = $('checkHint');
 
     // ============================================================
     // 3. 颜色与 SVG 绘图
@@ -1037,6 +1171,7 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4
             <g id="refLayer"></g>
             <g id="activeLayer"><path id="activePath" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="3.7"/></g>
             <g id="guideLayer" aria-hidden="true"></g>
+            <g id="queryLayer" aria-hidden="false"></g>
             <g id="markerLayer" aria-hidden="true"></g>
             <g id="hoverLayer" aria-hidden="true"></g>`;
 
@@ -1059,6 +1194,7 @@ noscript { display: block; padding: 18px; border-radius: 16px; background: #f3e4
     const hoverLayer = $('hoverLayer');
     const refLayer = $('refLayer');
     const refPath = $('refPath');
+    const queryLayer = $('queryLayer');
 
     function renderChart(s, color) {
         const c = curveData(s);
@@ -1232,6 +1368,132 @@ t_{\mathrm{tot}}&=\frac{X_0-X_c}{K}+\frac{2\left(X_c-X_{eq}\right)}{K}\\[1mm]
 \end{aligned}`);
     }
 
+    // ============================================================
+    // 4.6 查点：输入 T、X、U，在图上标出并计算与理论曲线的偏差
+    // ============================================================
+    let queryPoint = null;
+    const EMPTY_CHECK_HTML = checkResult.innerHTML;
+
+    function updateCheckHint(s = state(currentT)) {
+        checkHint.textContent = `偏差定义：ΔU = U输入 − U理论(X,T)，δ = ΔU / U理论 × 100%。当前 T = ${s.T.toFixed(1)}°C 的有效预测范围：Xeq = ${s.Xeq.toFixed(3)} ≤ X ≤ X₀ = ${X0.toFixed(3)} kg/kg。`;
+    }
+
+    function showCheckMessage(title, message, warn = true) {
+        queryPoint = null;
+        queryLayer.innerHTML = '';
+        checkResult.innerHTML = `<div class="check-message${warn ? ' warn' : ''}"><div><strong>${title}</strong><br>${message}</div></div>`;
+    }
+
+    function showCheckEmpty() {
+        queryPoint = null;
+        queryLayer.innerHTML = '';
+        checkResult.innerHTML = EMPTY_CHECK_HTML;
+    }
+
+    function drawQueryPoint(q) {
+        if (!q) {
+            queryLayer.innerHTML = '';
+            return;
+        }
+        const px = X(q.x);
+        const py = Y(q.u);
+        const dark = '#23272b';
+        let html = '';
+        if (q.inRange) {
+            const yTheory = Y(q.theory);
+            html += `<line x1="${px.toFixed(2)}" y1="${py.toFixed(2)}" x2="${px.toFixed(2)}" y2="${yTheory.toFixed(2)}" stroke="${dark}" stroke-width="1.7" stroke-dasharray="3 3" opacity="0.74"/>`;
+            html += `<circle cx="${px.toFixed(2)}" cy="${yTheory.toFixed(2)}" r="4.4" fill="${SURFACE}" stroke="${ACCENT_HEX}" stroke-width="2.1"/>`;
+        }
+        html += `<path d="M${px.toFixed(2)} ${(py - 7).toFixed(2)} L${(px + 7).toFixed(2)} ${py.toFixed(2)} L${px.toFixed(2)} ${(py + 7).toFixed(2)} L${(px - 7).toFixed(2)} ${py.toFixed(2)} Z" fill="${dark}" stroke="${SURFACE}" stroke-width="2"/>`;
+        const labelLeft = px > W - 108;
+        html += `<text class="annotation" x="${(labelLeft ? px - 12 : px + 12).toFixed(2)}" y="${(py - 10).toFixed(2)}" text-anchor="${labelLeft ? 'end' : 'start'}" fill="${dark}" font-size="12">查点</text>`;
+        queryLayer.innerHTML = html;
+        // 更新图表无障碍描述
+        const desc = $('chartDesc');
+        if (desc) {
+            desc.textContent = `当前 ${q.T.toFixed(1)}°C，查点 X=${q.x.toFixed(3)}，U=${q.u.toFixed(2)}×10^-4；理论值 ${q.theory.toFixed(2)}×10^-4，相对偏差 ${q.rel === null ? '不适用' : q.rel.toFixed(1) + '%'}。`;
+        }
+    }
+
+    function renderCheckResult(q) {
+        const delta = Math.abs(q.delta) < 0.005 ? 0 : q.delta;
+        const deltaText = `${delta > 0 ? '+' : delta < 0 ? '−' : ''}${Math.abs(delta).toFixed(2)}`;
+        const deltaClass = delta > 0 ? 'up' : delta < 0 ? 'down' : '';
+        const relText = q.rel === null ? '不适用' : `${q.rel > 0 ? '+' : q.rel < 0 ? '−' : ''}${Math.abs(q.rel).toFixed(1)}%`;
+        const relClass = q.rel === null ? '' : q.rel > 0 ? 'up' : q.rel < 0 ? 'down' : '';
+        checkResult.innerHTML = `<div class="check-result-grid">
+            <div class="check-kpi"><small>理论速率 U理论</small><strong>${q.theory.toFixed(2)}</strong><span>×10⁻⁴ kg·m⁻²·s⁻¹</span></div>
+            <div class="check-kpi"><small>输入速率 U输入</small><strong>${q.u.toFixed(2)}</strong><span>T = ${q.T.toFixed(1)}°C · ${q.phase}</span></div>
+            <div class="check-kpi"><small>绝对偏差 ΔU</small><strong class="${deltaClass}">${deltaText}</strong><span>输入 − 理论</span></div>
+            <div class="check-kpi"><small>相对偏差 δ</small><strong class="${relClass}">${relText}</strong><span>${q.rel === null ? '理论速率接近 0' : 'ΔU / U理论 × 100%'}</span></div>
+        </div>`;
+    }
+
+    function syncQueryPoint(syncTemperature = true) {
+        const rawT = queryTemp.value.trim();
+        const rawX = queryX.value.trim();
+        const rawU = queryU.value.trim();
+        queryTemp.classList.remove('invalid');
+        queryX.classList.remove('invalid');
+        queryU.classList.remove('invalid');
+
+        if (rawX === '' && rawU === '') {
+            showCheckEmpty();
+            return null;
+        }
+        if (rawX === '') {
+            queryX.classList.add('invalid');
+            showCheckMessage('还差 X 坐标', '请填写干基含水量 X，再计算与理论曲线的偏差。');
+            return null;
+        }
+        if (rawU === '') {
+            queryU.classList.add('invalid');
+            showCheckMessage('还差 U 坐标', '请填写干燥速率 U（单位 ×10⁻⁴ kg·m⁻²·s⁻¹）。');
+            return null;
+        }
+
+        const t = Number(rawT);
+        const x = Number(rawX);
+        const u = Number(rawU);
+        if (rawT === '' || !Number.isFinite(t) || t < T_MIN || t > T_MAX) {
+            queryTemp.classList.add('invalid');
+            showCheckMessage('温度 T 无效', `请输入 ${T_MIN}–${T_MAX}°C 范围内的温度。`);
+            return null;
+        }
+        if (!Number.isFinite(x) || x < 0 || x > X_MAX) {
+            queryX.classList.add('invalid');
+            showCheckMessage('坐标 X 无效', `请将干基含水量 X 填在 0–${X_MAX.toFixed(3)} kg/kg 范围内。`);
+            return null;
+        }
+        if (!Number.isFinite(u) || u < 0 || u > Y_MAX) {
+            queryU.classList.add('invalid');
+            showCheckMessage('坐标 U 无效', `请将干燥速率 U 填在 0–${Y_MAX.toFixed(2)}（×10⁻⁴ kg·m⁻²·s⁻¹）范围内。`);
+            return null;
+        }
+
+        if (syncTemperature && Math.abs(t - currentT) > 0.051) {
+            setTemperature(t, true, false);
+            queryTemp.value = currentT.toFixed(1);
+        }
+        const s = state(currentT);
+        const theory = rateE4(x, s);
+        const inRange = x >= s.Xeq - 1e-9 && x <= X0 + 1e-9;
+        const phase = x >= s.Xc ? '恒速段' : x > s.Xeq ? '降速段' : '平衡区';
+        queryPoint = {
+            T: currentT, x, u, theory, inRange, phase,
+            delta: u - theory,
+            rel: theory > 1e-9 ? ((u - theory) / theory) * 100 : null
+        };
+        if (!inRange) {
+            drawQueryPoint(queryPoint);
+            checkResult.innerHTML = `<div class="check-message warn"><div><strong>点已标出，但超出理论曲线范围</strong><br>T = ${currentT.toFixed(1)}°C 时，理论曲线只覆盖 Xeq = ${s.Xeq.toFixed(3)} 到 X₀ = ${X0.toFixed(3)} kg/kg；输入的 X = ${x.toFixed(3)} 不在范围内，无法计算理论偏差。</div></div>`;
+            return queryPoint;
+        }
+        drawQueryPoint(queryPoint);
+        renderCheckResult(queryPoint);
+        return queryPoint;
+    }
+
     function renderAll() {
         const s = state(currentT);
         const color = colorForT(currentT);
@@ -1241,6 +1503,7 @@ t_{\mathrm{tot}}&=\frac{X_0-X_c}{K}+\frac{2\left(X_c-X_{eq}\right)}{K}\\[1mm]
         updateMetrics(s);
         updateInsight(currentT);
         renderFormulas(s);
+        updateCheckHint(s);
         updatePresetState();
         updateProcessUI(s, color);
         hideHover();
@@ -1273,7 +1536,7 @@ t_{\mathrm{tot}}&=\frac{X_0-X_c}{K}+\frac{2\left(X_c-X_{eq}\right)}{K}\\[1mm]
         lastTs = null;
     }
 
-    function setTemperature(tInput, syncSlider = true) {
+    function setTemperature(tInput, syncSlider = true, syncQuery = true) {
         const t = Math.round(Math.min(T_MAX, Math.max(T_MIN, Number(tInput))) * 10) / 10;
         currentT = t;
         if (syncSlider) tempSlider.value = String(t);
@@ -1281,6 +1544,11 @@ t_{\mathrm{tot}}&=\frac{X_0-X_c}{K}+\frac{2\left(X_c-X_{eq}\right)}{K}\\[1mm]
         progress = 0;
         renderAll();
         updatePlayButton();
+        if (syncQuery) {
+            queryTemp.value = currentT.toFixed(1);
+            queryTemp.classList.remove('invalid');
+            syncQueryPoint(false);
+        }
     }
 
     function renderProcessFrame() {
@@ -1319,6 +1587,32 @@ t_{\mathrm{tot}}&=\frac{X_0-X_c}{K}+\frac{2\left(X_c-X_{eq}\right)}{K}\\[1mm]
     });
 
     resetBtn.addEventListener('click', () => setTemperature(T_REF));
+
+    // 查点输入：任意一项变化时自动重算（温度改变会同时切换主曲线）
+    [queryTemp, queryX, queryU].forEach((input) => {
+        input.addEventListener('input', () => {
+            input.classList.remove('invalid');
+            syncQueryPoint(true);
+        });
+    });
+    pointForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        syncQueryPoint(true);
+    });
+    clearPointBtn.addEventListener('click', () => {
+        queryX.value = '';
+        queryU.value = '';
+        [queryX, queryU, queryTemp].forEach((input) => input.classList.remove('invalid'));
+        showCheckEmpty();
+        queryX.focus();
+    });
+    demoPointBtn.addEventListener('click', () => {
+        queryTemp.value = '100.0';
+        queryX.value = '0.350';
+        queryU.value = '4.60';
+        [queryTemp, queryX, queryU].forEach((input) => input.classList.remove('invalid'));
+        syncQueryPoint(true);
+    });
 
     playBtn.addEventListener('click', () => {
         if (playing) {
@@ -1409,6 +1703,20 @@ t_{\mathrm{tot}}&=\frac{X_0-X_c}{K}+\frac{2\left(X_c-X_{eq}\right)}{K}\\[1mm]
             renderProcessFrame();
             updatePlayButton();
         },
+        setQueryPoint: (t, x, u) => {
+            queryTemp.value = String(t);
+            queryX.value = String(x);
+            queryU.value = String(u);
+            syncQueryPoint(true);
+            return queryPoint;
+        },
+        clearQueryPoint: () => {
+            queryX.value = '';
+            queryU.value = '';
+            showCheckEmpty();
+            return null;
+        },
+        getQueryPoint: () => queryPoint,
         getSnapshot: () => {
             const s = state(currentT);
             const pt = processPoint(progress, s);
